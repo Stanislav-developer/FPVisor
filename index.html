@@ -8,7 +8,7 @@
 <body>
 <title>FPVisor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="FPVisor — модуль денної та тепловізійної камер для FPV-окулярів Skyzone Cobra X V4. FKEP Robotics.">
+<meta name="description" content="FPVisor — легко встановлюваний модуль для FPV-окулярів Skyzone Cobra X V4: тепловізійний, нічний і денний режими бачення. Розробка гуртка Cyber Construction Club за підтримки Coton Systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Orbitron:wght@700&family=Unbounded:wght@500;600&display=swap">
@@ -96,6 +96,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .nav a:hover, .nav a:focus-visible { color: var(--fg); border-color: var(--line); outline: none; }
 .nav a.on { color: var(--fg); border-color: var(--accent); }
+@media (max-width: 1360px) { .nav a { padding: 8px 8px; font-size: 11px; letter-spacing: .08em; } .top { gap: 16px; } }
+@media (max-width: 1100px) { .nav a { padding: 6px 5px; font-size: 10px; letter-spacing: .02em; } .nav { gap: 2px; } .top { gap: 12px; } .logo { font-size: 19px; } .music-label { display: none; } }
 .tools { display: flex; gap: 6px; }
 .icon-btn {
   width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer;
@@ -139,7 +141,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .slide.right > .inner { margin-left: auto; margin-right: 0; }
 .slide.wide > .inner { max-width: 1180px; width: 100%; }
 #overview > .inner { max-width: 680px; }
-#contacts > .inner { max-width: 640px; }
+#contacts { align-items: end; padding-bottom: 40px; }
+#contacts > .inner { max-width: 1180px; }
+#specs { padding-bottom: 40px; }
 
 .eyebrow {
   font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
@@ -150,7 +154,10 @@ h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
 h1 { font-size: clamp(40px, 5.4vw, 82px); }
 h2 { font-size: clamp(32px, 4.4vw, 62px); }
 h1 em, h2 em { font-style: normal; color: var(--accent); }
-.lead { font-size: clamp(16px, 1.3vw, 19px); color: var(--muted); max-width: 46ch; margin: 0; }
+.lead { font-size: clamp(16px, 1.3vw, 19px); color: var(--muted); max-width: 46ch; margin: 0; text-wrap: pretty; }
+/* перший екран: три рядки однакової ширини, розмір — щоб «Один модуль.» завжди влазив в один рядок */
+.hero-title { font-size: clamp(34px, 5.2vw, 76px); line-height: 1; }
+.hero-title span { display: block; white-space: nowrap; }
 .quote { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--fg); border-left: 2px solid var(--khaki); padding: 2px 0 2px 14px; margin: 0; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn {
@@ -212,7 +219,6 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 .feed img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .35s; }
 .feed .osd { position: absolute; inset: 10px 12px auto; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; color: #f2f2ec; text-shadow: 0 1px 2px #000; }
 .feed .osd b { color: #ffb020; font-weight: 500; }
-.feed::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); pointer-events: none; }
 .modes { display: flex; gap: 6px; flex-wrap: wrap; }
 .modes button { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; background: transparent; color: var(--muted); border: 1px solid var(--line); }
 .modes button.on, .modes button:hover, .modes button:focus-visible { color: var(--fg); border-color: var(--accent); outline: none; }
@@ -242,6 +248,69 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 .contacts b { display: block; margin-top: 6px; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; user-select: all; }
 .foot { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
+/* живлення: 5 пунктів — компактніше, щоб влазило без прокрутки */
+@media (min-width: 821px) {
+  #power > .inner { gap: 18px; }
+  #power .caps li { padding: 10px 0; }
+  #power .caps p { font-size: 13.5px; }
+}
+/* кнопка «галерея кадрів» у розділі камер */
+.gallery-btn { justify-self: start; align-self: flex-start; color: var(--accent); border-color: rgba(255, 176, 32, .4); }
+.gallery-btn:hover, .gallery-btn:focus-visible { color: var(--accent); }
+
+/* сфери застосування */
+.uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.uses li { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.uses li:nth-child(odd) { border-right: 1px solid var(--line); }
+.uses li:nth-child(even) { padding-left: 18px; padding-right: 0; }
+.uses b { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.uses span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+/* футер: про команду + зв'язок */
+.team-foot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(12px); }
+.team, .reach { padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.team > .partner { margin-top: auto; }
+.reach > .reach-btns { margin-top: auto; }
+.reach { border-left: 1px solid var(--line); }
+.team-row { display: flex; gap: 24px; align-items: center; }
+.team-row > div { display: grid; gap: 10px; min-width: 0; }
+.team-name { font-size: clamp(26px, 2.6vw, 40px); }
+.team .lead { font-size: 15px; max-width: none; }
+.logo-glow { position: relative; display: block; flex: none; border-radius: 50%; transition: transform .35s var(--ease); }
+.logo-glow::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 176, 32, .32), rgba(255, 176, 32, .08) 60%, transparent); filter: blur(6px); z-index: -1; animation: halo 4.5s ease-in-out infinite; }
+.logo-glow img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255, 176, 32, .35)); }
+.logo-glow:hover, .logo-glow:focus-visible { transform: scale(1.05); outline: none; }
+.logo-glow.ccc { width: 116px; height: 116px; }
+.logo-glow.coton { width: 58px; height: 58px; }
+.logo-glow.ccc::before { background: radial-gradient(closest-side, rgba(255, 60, 120, .34), rgba(60, 200, 255, .12) 62%, transparent); }
+.logo-glow.ccc img { filter: drop-shadow(0 0 12px rgba(255, 60, 120, .4)); }
+.logo-glow.coton, .logo-glow.coton img { border-radius: 10px; }
+.logo-glow.coton::before { display: none; }
+.logo-glow.coton img { filter: none; box-shadow: 0 0 0 1px rgba(110, 160, 255, .25), 0 0 16px rgba(110, 160, 255, .28); }
+@keyframes halo { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+.partner { display: flex; gap: 16px; align-items: center; padding-top: 18px; border-top: 1px dashed var(--line); min-height: 77px; }
+.reach-lines { min-height: 20px; }
+.partner p { margin: 0; color: var(--muted); font-size: 14px; }
+.partner a:not(.logo-glow) { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); }
+.partner a:not(.logo-glow):hover { border-bottom-color: var(--accent); }
+.reach h3 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.reach .small { margin: 0; line-height: 1.6; }
+.reach-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.reach-btn { display: grid; justify-items: center; gap: 8px; padding: 14px 8px; border: 1px solid var(--line); color: var(--fg); text-decoration: none;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; transition: border-color .25s, color .25s, box-shadow .25s; }
+.reach-btn svg { width: 26px; height: 26px; color: var(--accent); }
+.reach-btn:hover, .reach-btn:focus-visible { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 18px rgba(255, 176, 32, .18); outline: none; }
+.reach-lines { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 13px; }
+.reach-lines b { font-weight: 500; user-select: all; overflow-wrap: anywhere; }
+
+/* галерея кадрів поверх головної (iframe): музика головної не переривається */
+.demo-layer { position: fixed; inset: 0; z-index: 60; background: var(--bg); opacity: 0; visibility: hidden; transform: scale(1.015);
+  transition: opacity .42s var(--ease), transform .42s var(--ease), visibility 0s linear .42s; }
+.demo-layer.open { opacity: 1; visibility: visible; transform: none; transition: opacity .42s var(--ease), transform .42s var(--ease); }
+.demo-layer iframe { display: block; width: 100%; height: 100%; border: 0; }
+body.demo-covered .stage, body.demo-covered .deck, body.demo-covered .grain, body.demo-covered .leader { visibility: hidden; }
+body.demo-on .top, body.demo-on .rail, body.demo-on .hotspot { visibility: hidden; }
+
 /* поява вмісту розділу: видно у спокої, анімація лише підсилює вхід */
 .slide .inner > * { transition: transform .55s var(--ease), opacity .45s var(--ease); }
 .slide:not(.active) .inner > * { opacity: 0; transform: translateY(var(--out, 30px)); }
@@ -253,6 +322,16 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 .no-js .slide .inner > * { opacity: 1; transform: none; }
 
 @media (max-width: 1100px) {
+  /* ТТХ у дві колонки: компактні рядки, щоб над таблицями лишалось місце для моделі */
+  #specs > .inner { gap: 12px; }
+  #specs h2 { font-size: 30px; }
+  .spec { padding: 14px 16px 14px; }
+  .spec dl { margin-top: 8px; }
+  .spec dl div { padding: 4px 0; }
+  .spec dt { font-size: 12.5px; }
+  .spec dd { font-size: 12px; }
+  .team-foot { grid-template-columns: minmax(0, 1fr); }
+  .reach { border-left: 0; border-top: 1px solid var(--line); }
   .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec:nth-child(2) { border-right: 0; }
   .spec:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -267,7 +346,7 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 .menu.open { visibility: visible; opacity: 1; transition: opacity .3s var(--ease); }
 .menu a {
   display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
-  font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -.02em; color: var(--fg); text-decoration: none;
+  font-family: var(--display); font-weight: 600; font-size: clamp(20px, 5.4vh, 30px); letter-spacing: -.02em; color: var(--fg); text-decoration: none;
   transform: translateY(14px); opacity: 0; transition: transform .45s var(--ease), opacity .45s var(--ease), color .2s;
 }
 .menu a small { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--accent); font-weight: 400; }
@@ -275,6 +354,8 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 .menu.open a { transform: none; opacity: 1; }
 .menu.open a:nth-child(3) { transition-delay: .04s; } .menu.open a:nth-child(4) { transition-delay: .08s; }
 .menu.open a:nth-child(5) { transition-delay: .12s; } .menu.open a:nth-child(6) { transition-delay: .16s; }
+.menu.open a:nth-child(7) { transition-delay: .2s; } .menu.open a:nth-child(8) { transition-delay: .24s; } .menu.open a:nth-child(9) { transition-delay: .28s; }
+.menu a { padding: min(14px, 1.6vh) 0; }
 .menu .close-row { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(16px, env(safe-area-inset-right, 0px)); }
 
 @media (max-width: 820px) {
@@ -322,6 +403,21 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
   .feed { height: auto; aspect-ratio: 5 / 4; }
   .contacts { grid-template-columns: minmax(0, 1fr); }
   .contacts div { padding: 12px 0; }
+  #contacts, #specs { padding-bottom: 0; }
+  #contacts { padding-top: 30vh; padding-top: 30svh; }
+  .uses { grid-template-columns: minmax(0, 1fr); }
+  .uses li, .uses li:nth-child(even) { padding: 10px 0; border-right: 0; }
+  .uses span { font-size: 13px; }
+  .team-foot { grid-template-columns: minmax(0, 1fr); border: 0; background: none; backdrop-filter: none; }
+  .team, .reach { padding: 0 0 18px; }
+  .reach { border-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+  .team-row { gap: 16px; }
+  .logo-glow.ccc { width: 78px; height: 78px; }
+  .logo-glow.coton { width: 44px; height: 44px; }
+  .team-name { font-size: 24px; }
+  .team .lead, .partner p { font-size: 13.5px; }
+  .reach h3 { font-size: 18px; }
+  .reach-btn { padding: 12px 6px; }
   .hint { display: none; }
   .hotspot { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
   .hotspot em { font-size: 10px; left: 46px; }
@@ -348,6 +444,8 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 /* перехід на сторінку «Демо»: затемнення екрана перед навігацією */
 body::after { content: ""; position: fixed; inset: 0; z-index: 90; background: var(--bg); pointer-events: none; opacity: 0; transition: opacity .4s var(--ease); }
 body.page-leave::after { opacity: 1; }
+
+.nw { white-space: nowrap; }
 </style>
 
 <div class="loader" id="loader"><div>FPVISOR // <b id="load-pct">0%</b> ЗАВАНТАЖЕННЯ МОДЕЛІ</div></div>
@@ -361,10 +459,12 @@ body.page-leave::after { opacity: 1; }
   <nav class="nav" aria-label="Розділи">
     <a href="#overview">Огляд</a>
     <a href="#capabilities">Можливості</a>
+    <a href="#power">Живлення</a>
     <a href="#specs">ТТХ</a>
     <a href="#cameras">Камери</a>
+    <a href="#uses">Застосування</a>
     <a href="#contacts">Контакти</a>
-    <a class="nav-demo" href="demo.html">Демо</a>
+    <a class="nav-demo" href="demo.html">Галерея</a>
   </nav>
   <div class="tools">
     <span class="music-label" id="music-label" hidden></span>
@@ -388,21 +488,24 @@ body.page-leave::after { opacity: 1; }
   <div class="close-row"><button class="icon-btn" id="menu-close" type="button" title="Закрити меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <a href="#overview"><small>01</small>Огляд</a>
   <a href="#capabilities"><small>02</small>Можливості</a>
-  <a href="#specs"><small>03</small>ТТХ</a>
-  <a href="#cameras"><small>04</small>Камери</a>
-  <a href="#contacts"><small>05</small>Контакти</a>
-  <a href="demo.html"><small>06</small>Демо-записи</a>
+  <a href="#power"><small>03</small>Живлення</a>
+  <a href="#specs"><small>04</small>ТТХ</a>
+  <a href="#cameras"><small>05</small>Камери</a>
+  <a href="#uses"><small>06</small>Застосування</a>
+  <a href="#contacts"><small>07</small>Команда й контакти</a>
+  <a href="demo.html"><small>08</small>Галерея кадрів</a>
 </nav>
 
 <main class="deck" id="deck">
   <section class="slide" id="overview" data-name="Огляд">
     <div class="inner">
-      <div class="eyebrow"><span class="nocase">FKEP Robotics</span> · проєкт FPVisor</div>
-      <h1>Бачити <em>вночі.</em><br>Бачити крізь дим.</h1>
-      <p class="lead">Модуль денної та тепловізійної камер для FPV-окулярів Skyzone Cobra X V4. Ставиться знизу на окуляри, живить себе й окуляри від однієї батареї 2S.</p>
+      <div class="eyebrow"><span class="nocase">Cyber Construction Club</span> · проєкт FPVisor</div>
+      <h1 class="hero-title"><span>Один модуль.</span> <span>Три режими</span> <span><em>бачення.</em></span></h1>
+      <p class="lead">Легко встановлюваний модуль для FPV-окулярів Skyzone Cobra X V4: тепловізор, нічний і денний режими в одному корпусі. Тепловізор виявляє об'єкти на відстані до <span class="nw">400–500&nbsp;м</span> — у повній темряві та в диму.</p>
       <p class="quote">«Темрява більше не прикриття»</p>
       <div class="cta">
         <a class="btn primary" href="#cameras">Подивитись камери</a>
+        <a class="btn" href="demo.html">Галерея кадрів</a>
         <a class="btn" href="#specs">ТТХ</a>
       </div>
     </div>
@@ -412,13 +515,29 @@ body.page-leave::after { opacity: 1; }
   <section class="slide" id="capabilities" data-name="Можливості">
     <div class="inner">
       <div class="eyebrow">Можливості</div>
-      <h2>Два сенсори.<br><em>Один модуль.</em></h2>
+      <h2>Тепло. Ніч. День.<br><em>Один модуль.</em></h2>
       <ul class="caps">
-        <li><span class="k">Day / IR</span><div><strong>Перемикання камери кнопкою</strong><p>Денна або тепловізійна картинка в окулярах — без зняття окулярів і без меню.</p></div></li>
-        <li><span class="k">Тепло 640</span><div><strong>Тепловізор 640×512, 8–14 мкм</strong><p>Людей, техніку й нагріті об'єкти видно в повній темряві та в диму.</p></div></li>
-        <li><span class="k">Ratel Pro</span><div><strong>Денна камера 1/1.8″, 1500 TVL</strong><p>Кольорова картинка вдень і в сутінках, автоматичний перехід у нічний режим.</p></div></li>
-        <li><span class="k">2S 18650</span><div><strong>Одна батарея на все</strong><p>Модуль живить камери й самі окуляри через штатний DC-вхід.</p></div></li>
+        <li><span class="k">Тепло</span><div><strong>Тепловізор 640×512, 8–14 мкм</strong><p>Людей, техніку й нагріті об'єкти видно на відстані до <span class="nw">400–500&nbsp;м</span> — у повній темряві, диму й легкому тумані.</p></div></li>
+        <li><span class="k">Ніч</span><div><strong>Нічний режим без підсвітки</strong><p>Надчутлива матриця сама переходить у чорно-білий режим, коли темніє, і бачить при світлі місяця чи зірок. ІЧ-підсвітки немає — модуль себе не видає.</p></div></li>
+        <li><span class="k">День</span><div><strong>Денна камера 1500 TVL</strong><p>Чітка кольорова картинка вдень і в сутінках, поле зору 80°.</p></div></li>
+        <li><span class="k">Тепло / день</span><div><strong>Перемикання однією кнопкою</strong><p>Тепловізор або денна/нічна камера — без зняття окулярів і без меню.</p></div></li>
+        <li><span class="k">Запис</span><div><strong>Відео на microSD</strong><p>DVR окулярів записує картинку з обох камер на карту microSD.</p></div></li>
         <li><span class="k">Монтаж</span><div><strong>Легке встановлення</strong><p>Плита клеїться на окуляри один раз, модуль кріпиться 7 гвинтами M2. microSD і USB-C окулярів лишаються відкритими.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" id="power" data-name="Живлення">
+    <div class="inner">
+      <div class="eyebrow">Живлення</div>
+      <h2>Один блок.<br><em>Уся система.</em></h2>
+      <p class="lead">Блок на двох акумуляторах 18650 у збірці 2S кріпиться на задній патч ремінця окулярів і живить одночасно модуль камер і самі окуляри.</p>
+      <ul class="caps">
+        <li><span class="k">2S 18650</span><div><strong>Швидкознімні акумулятори</strong><p>Банки стоять у холдерах без пайки: зняв кришку — замінив за кілька секунд.</p></div></li>
+        <li><span class="k">≈ 3 год</span><div><strong>Автономність 2,5–3 години</strong><p>Уся система споживає близько 7 Вт. Два акумулятори по 3000 мА·год (≈ 22 Вт·год) дають 2,5–3 години роботи; запасний комплект банок — ще стільки ж.</p></div></li>
+        <li><span class="k">XT30</span><div><strong>Силовий роз'єм XT30</strong><p>Надійне з'єднання з модулем, блок легко від'єднати для заміни чи заряджання.</p></div></li>
+        <li><span class="k">Центр</span><div><strong>Централізоване живлення</strong><p>Одне джерело на все: модуль камер і окуляри живляться від одного блоку через штатний DC-вхід окулярів.</p></div></li>
+        <li><span class="k">87×51×24</span><div><strong>Плаский корпус на ремінці</strong><p>Клеїться на задній патч і додатково фіксується ізолентою через три вушка.</p></div></li>
       </ul>
     </div>
   </section>
@@ -430,22 +549,24 @@ body.page-leave::after { opacity: 1; }
       <div class="specs">
         <article class="spec">
           <span class="tag">CAM_02 · тепло</span>
-          <h3>Тепловізор 640</h3>
+          <h3>Тепловізор</h3>
           <dl>
             <div><dt>Роздільна здатність</dt><dd>640 × 512</dd></div>
+            <div><dt>Спектр</dt><dd>8–14 мкм</dd></div>
             <div><dt>Поле зору</dt><dd>48,3° × 38,6°</dd></div>
             <div><dt>Об'єктив</dt><dd>F1.0 / 9,1 мм</dd></div>
-            <div><dt>Спектр</dt><dd>8–14 мкм</dd></div>
+            <div><dt>Виявлення</dt><dd>до <span class="nw">400–500&nbsp;м</span></dd></div>
           </dl>
         </article>
         <article class="spec">
-          <span class="tag">CAM_01 · день / сутінки</span>
-          <h3>Caddx Ratel Pro</h3>
+          <span class="tag">CAM_01 · ніч / день</span>
+          <h3>Нічна й денна камера</h3>
           <dl>
             <div><dt>Матриця</dt><dd>1/1.8″ CMOS</dd></div>
             <div><dt>Роздільна здатність</dt><dd>1500 TVL</dd></div>
             <div><dt>Поле зору</dt><dd>80°</dd></div>
-            <div><dt>День / ніч</dt><dd>авто</dd></div>
+            <div><dt>Режими</dt><dd>колір · ч/б · авто</dd></div>
+            <div><dt>ІЧ-підсвітка</dt><dd>немає</dd></div>
           </dl>
         </article>
         <article class="spec">
@@ -455,19 +576,22 @@ body.page-leave::after { opacity: 1; }
             <div><dt>Екран</dt><dd>LCD 4,1″ 1280×720</dd></div>
             <div><dt>Поле зору</dt><dd>50° (діаг.)</dd></div>
             <div><dt>Приймач</dt><dd>5,8 ГГц · 48 кан.</dd></div>
+            <div><dt>Запис</dt><dd>DVR · microSD</dd></div>
             <div><dt>Маса</dt><dd>332 г</dd></div>
           </dl>
         </article>
         <article class="spec">
           <span class="tag">Модуль · FPVisor</span>
-          <h3>Модуль FPVisor</h3>
+          <h3>Модуль і живлення</h3>
           <dl>
             <div><dt>Живлення</dt><dd>2S Li-ion 18650</dd></div>
             <div><dt>Напруга</dt><dd>6,0–8,4 В</dd></div>
-            <div><dt>Споживання</dt><dd class="tbd">уточнюється</dd></div>
-            <div><dt>Габарити</dt><dd>137 × 85 × 35 мм</dd></div>
-            <div><dt>Кріплення</dt><dd>плита + 7 × M2</dd></div>
-            <div><dt>Керування</dt><dd>POWER · DAY / IR</dd></div>
+            <div><dt>Роз'єм</dt><dd>XT30</dd></div>
+            <div><dt>Споживання</dt><dd>≈ 7 Вт</dd></div>
+            <div><dt>Автономність</dt><dd>≈ 2,5–3 год</dd></div>
+            <div><dt>Модуль</dt><dd>137 × 85 × 35 мм</dd></div>
+            <div><dt>Блок живлення</dt><dd>87 × 51 × 24 мм</dd></div>
+            <div><dt>Керування</dt><dd>POWER · ТЕПЛО / ДЕНЬ</dd></div>
           </dl>
         </article>
       </div>
@@ -480,34 +604,69 @@ body.page-leave::after { opacity: 1; }
       <div class="cam-panel" id="cam-panel">
         <div class="cam-tabs">
           <button class="btn" type="button" data-cam="thermal" id="tab-thermal">Тепло</button>
-          <button class="btn" type="button" data-cam="day" id="tab-day">День / ніч</button>
+          <button class="btn" type="button" data-cam="day" id="tab-day">Ніч / день</button>
         </div>
-        <h3 id="cam-title">Тепловізор 640</h3>
-        <p id="cam-text">Бачить тепло, а не світло: людей, техніку й двигуни видно в повній темряві, у диму та крізь легкий туман.</p>
-        <div class="feed"><img id="feed-img" src="assets/feeds/park_thermal.jpg" alt="Кадр з тепловізора: нічна алея в парку, стовбури дерев світяться білим"><div class="osd"><span id="osd-l"><b>●</b> REC · CAM_02</span><span id="osd-r">WHITE HOT</span></div><canvas id="feed-canvas" hidden></canvas></div>
+        <h3 id="cam-title">Тепловізор</h3>
+        <p id="cam-text">Бачить тепло, а не світло: людей, техніку й нагріті об'єкти видно на відстані до <span class="nw">400–500&nbsp;м</span> — у повній темряві, у диму та крізь легкий туман.</p>
+        <div class="feed"><img id="feed-img" src="assets/feeds/park_thermal.jpg" alt="Кадр з тепловізора: нічна алея в парку, стовбури дерев світяться білим"><div class="osd"><span id="osd-l"><b>●</b> REC · CAM_02</span><span id="osd-r">WHITE HOT</span></div></div>
         <div class="modes" id="modes"></div>
-        <div class="small">Тестовий запис DVR окулярів · <a class="demo-link" href="demo.html">Усі записи й відео →</a></div>
+        <p class="small" id="cam-note">Запис DVR окулярів на microSD.</p>
+        <a class="btn gallery-btn" href="demo.html">Переглянути галерею кадрів →</a>
       </div>
     </div>
   </section>
 
-  <section class="slide right" id="contacts" data-name="Контакти">
+  <section class="slide" id="uses" data-name="Застосування">
     <div class="inner">
-      <div class="eyebrow">Зв'язок</div>
-      <h2>FKEP <em>Robotics</em></h2>
-      <p class="lead">Команда, що зробила FPVisor. Покажемо модуль наживо, дамо подивитись в окуляри та розкажемо про інтеграцію.</p>
-      <div class="contacts">
-        <div><span>Пошта</span><b>team@fpvisor.example</b></div>
-        <div><span>Телефон</span><b>+380 00 000 00 00</b></div>
-        <div><span>Telegram</span><b>@fpvisor_team</b></div>
+      <div class="eyebrow">Сфери застосування</div>
+      <h2>Де це <em>працює</em></h2>
+      <ul class="uses">
+        <li><b>Фронт</b><span>Нічна розвідка й спостереження, пошук людей і техніки, керування FPV у темряві.</span></li>
+        <li><b>Тил і охорона</b><span>Патрулювання периметрів, складів і об'єктів інфраструктури вночі.</span></li>
+        <li><b>Пошук і порятунок</b><span>Людей видно в темряві, диму, траві й чагарниках за тепловим слідом.</span></li>
+        <li><b>Енергетика</b><span>Електрики бачать, де гріються з'єднання й контакти на підстанціях, у щитах і на лініях.</span></li>
+        <li><b>Промисловість</b><span>Контроль перегріву двигунів, підшипників, приводів і трубопроводів.</span></li>
+        <li><b>Будівлі й комунальні мережі</b><span>Тепловтрати, протікання теплотрас, перегріта проводка.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide wide" id="contacts" data-name="Контакти">
+    <div class="inner">
+      <div class="team-foot">
+        <div class="team">
+          <div class="eyebrow">Про команду</div>
+          <div class="team-row">
+            <a class="logo-glow ccc" href="https://kep.nung.edu.ua/pages/student/constructing_club" target="_blank" rel="noopener"><img src="assets/brand/ccc_logo.webp" alt="Логотип Cyber Construction Club"></a>
+            <div>
+              <h2 class="team-name">Cyber Construction <em>Club</em></h2>
+              <p class="lead">FPVisor розробили учасники гуртка технічної творчості та робототехніки C.C.C. — ВСП «Фаховий коледж електронних приладів ІФНТУНГ».</p>
+            </div>
+          </div>
+          <div class="partner">
+            <a class="logo-glow coton" href="https://coton.systems/" target="_blank" rel="noopener"><img src="assets/brand/coton_logo.png" alt="Логотип Coton Systems"></a>
+            <p>Проєкт реалізовано за підтримки компанії <a href="https://coton.systems/" target="_blank" rel="noopener">Coton Systems</a>.</p>
+          </div>
+        </div>
+        <div class="reach">
+          <div class="eyebrow">Зв'язок</div>
+          <h3>Співпраця, демонстрація, питання</h3>
+          <p class="small">Покажемо модуль наживо, дамо подивитись в окуляри й розкажемо про інтеграцію.</p>
+          <div class="reach-btns">
+            <a class="reach-btn" href="https://wa.me/380775320705" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.2 2.7 2.9 5.6 5.9 6 .6.1 1.4-.6 1.5-1.2l-1.8-.9-.9.8c-1.1-.4-2.3-1.6-2.7-2.7l.8-.9-.9-1.8c-.6.1-1.3.9-1.2 1.4z"/></svg><span>WhatsApp</span></a>
+            <a class="reach-btn" href="https://signal.me/#p/+380775320705" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.6 1.6"/><path d="M8.5 15.8l.6-2.3A4.4 4.4 0 1 1 10.6 15z"/></svg><span>Signal</span></a>
+            <a class="reach-btn" href="mailto:coton.systems@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg><span>Пошта</span></a>
+          </div>
+          <div class="reach-lines"><b>+38 (077) 532 07 05</b><b>coton.systems@gmail.com</b></div>
+        </div>
       </div>
       <div class="foot"><span>FPVisor · прототип · 2026</span><span>Зроблено в Україні</span></div>
     </div>
   </section>
 </main>
 
-<button class="hotspot" id="hs-thermal" type="button" data-cam="thermal" aria-label="Тепловізор"><em>Тепло 640</em></button>
-<button class="hotspot left" id="hs-day" type="button" data-cam="day" aria-label="Денна камера"><em>Ratel Pro</em></button>
+<button class="hotspot" id="hs-thermal" type="button" data-cam="thermal" aria-label="Тепловізор"><em>Тепло</em></button>
+<button class="hotspot left" id="hs-day" type="button" data-cam="day" aria-label="Нічна й денна камера"><em>Ніч · день</em></button>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -774,6 +933,7 @@ body.page-leave::after { opacity: 1; }
     musicBtn.title = on ? 'Музика: ' + TRACKS[music.track].name + ' (натисніть, щоб змінити)' : 'Фонова музика';
     musicLabel.textContent = on ? TRACKS[music.track].name : '';
     musicLabel.hidden = !on;
+    if (typeof syncDemoMusic === 'function') syncDemoMusic();
   };
   musicBtn.addEventListener('click', () => {
     sfx('tick');
@@ -798,15 +958,61 @@ body.page-leave::after { opacity: 1; }
     rail.appendChild(b);
   });
   const navLinks = Array.from(document.querySelectorAll('.nav a'));
-  // перехід на сторінку «Демо»: звук переходу + затемнення, потім навігація
+  // галерея кадрів («Демо») відкривається шаром-iframe поверх головної: сторінка не перезавантажується,
+  // тож фонова музика грає далі; кнопка «назад» у браузері закриває шар
+  var demoEl = null;
+  var demoCovered = false;   // галерея повністю закрила головну — 3D-сцену не рендеримо   // var: syncDemoMusic викликається раніше (стан музики при старті)
+  const demoOpen = () => !!(demoEl && demoEl.classList.contains('open'));
+  function openDemo(push) {
+    if (demoOpen()) return;
+    if (!demoEl) {
+      demoEl = document.createElement('div');
+      demoEl.className = 'demo-layer';
+      demoEl.innerHTML = '<iframe title="Галерея кадрів FPVisor" src="demo.html?embed=1"></iframe>';
+      document.body.appendChild(demoEl);
+      demoEl.querySelector('iframe').addEventListener('load', syncDemoMusic);
+    }
+    sfx('slide');
+    void demoEl.offsetWidth;          // зафіксувати початковий стан для переходу, клас — одразу (не чекаючи кадру)
+    demoEl.classList.add('open');
+    document.body.classList.add('demo-on');
+    clearTimeout(openDemo.t);
+    openDemo.t = setTimeout(() => { if (demoOpen()) { demoCovered = true; document.body.classList.add('demo-covered'); } }, 480);
+    if (push) history.pushState({ demo: 1 }, '', '#gallery');
+    setTimeout(() => { try { demoEl.querySelector('iframe').focus(); } catch (e) { /* без фокуса */ } }, 450);
+  }
+  function closeDemo() {
+    if (!demoOpen()) return;
+    sfx('slide');
+    clearTimeout(openDemo.t);
+    demoCovered = false;
+    document.body.classList.remove('demo-covered');
+    demoEl.classList.remove('open');
+    document.body.classList.remove('demo-on');
+    if (location.hash === '#gallery' && current >= 0) history.replaceState(null, '', '#' + slides[current].id);
+  }
+  function syncDemoMusic() {
+    if (!demoEl) return;
+    try { demoEl.querySelector('iframe').contentWindow.postMessage({ fpv: 'music-state', on: music.track >= 0, name: music.track >= 0 ? TRACKS[music.track].name : '' }, '*'); } catch (e) { /* шар ще не готовий */ }
+  }
+  // закрити галерею: крок назад в історії (щоб «назад» браузера не відкривав її знову), а якщо він не спрацював — закрити напряму
+  function closeDemoBack() {
+    if (history.state && history.state.demo) {
+      history.back();
+      setTimeout(() => { if (demoOpen()) closeDemo(); }, 450);
+    } else closeDemo();
+  }
+  window.addEventListener('message', (e) => {
+    if (e.source !== (demoEl && demoEl.querySelector('iframe').contentWindow) || !e.data || !e.data.fpv) return;
+    if (e.data.fpv === 'demo-close') closeDemoBack();
+    if (e.data.fpv === 'music-toggle') musicBtn.click();
+  });
+  window.addEventListener('popstate', () => { if (location.hash === '#gallery') openDemo(false); else closeDemo(); });
   document.querySelectorAll('a[href="demo.html"]').forEach((a) => a.addEventListener('click', (e) => {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    sfx('slide');
-    document.body.classList.add('page-leave');
-    setTimeout(() => { location.href = a.href; }, reduce ? 0 : 420);
+    openDemo(true);
   }));
-  window.addEventListener('pageshow', () => document.body.classList.remove('page-leave'));
   let current = -1;
   let lockUntil = 0;
 
@@ -823,7 +1029,7 @@ body.page-leave::after { opacity: 1; }
     navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + slides[i].id));
     const prev = current;
     current = i;
-    if (location.hash !== '#' + slides[i].id) history.replaceState(null, '', '#' + slides[i].id);
+    if (location.hash !== '#' + slides[i].id && !demoOpen()) history.replaceState(null, '', '#' + slides[i].id);
     lockUntil = performance.now() + (reduce ? 150 : 620);
     if (!silent && prev !== -1) sfx('slide');
     onSection(slides[i].id, prev === -1 ? null : slides[prev].id);
@@ -835,6 +1041,7 @@ body.page-leave::after { opacity: 1; }
     });
   });
   window.addEventListener('hashchange', () => {
+    if (location.hash === '#gallery') return;
     const idx = slides.findIndex((s) => '#' + s.id === location.hash);
     if (idx >= 0) go(idx);
   });
@@ -853,6 +1060,7 @@ body.page-leave::after { opacity: 1; }
     return false;
   }
   window.addEventListener('wheel', (e) => {
+    if (demoOpen()) return;
     if (scrollableInside(e.target, e.deltaY)) return;
     e.preventDefault();
     clearTimeout(wheelTimer);
@@ -862,6 +1070,7 @@ body.page-leave::after { opacity: 1; }
     if (Math.abs(wheelAcc) > 28) { go(current + (wheelAcc > 0 ? 1 : -1)); wheelAcc = 0; }
   }, { passive: false });
   window.addEventListener('keydown', (e) => {
+    if (demoOpen()) { if (e.key === 'Escape') closeDemoBack(); return; }
     if (e.target.closest && e.target.closest('input,textarea')) return;
     if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(current + 1); }
     if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
@@ -872,7 +1081,7 @@ body.page-leave::after { opacity: 1; }
   let ts = null;
   window.addEventListener('touchstart', (e) => { const t = e.touches[0]; ts = { x: t.clientX, y: t.clientY, el: e.target }; }, { passive: true });
   window.addEventListener('touchend', (e) => {
-    if (!ts) return;
+    if (!ts || demoOpen()) { ts = null; return; }
     const t = e.changedTouches[0];
     const dx = t.clientX - ts.x, dy = t.clientY - ts.y;
     if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.3 && !scrollableInside(ts.el, -dy)) go(current + (dy < 0 ? 1 : -1));
@@ -919,15 +1128,17 @@ body.page-leave::after { opacity: 1; }
 
   // пози камери для розділів: yaw (0 = анфас, + праворуч), pitch, відстань, зсув кадру [x, y] у частках екрана
   const POSES = {
-    overview: { yaw: -0.72, pitch: -0.14, dist: 0.56, target: [0, 0, 0], shift: [0.17, 0.02], follow: 1, explode: 0 },
+    overview: { yaw: -0.72, pitch: -0.14, dist: 0.6, target: [0, 0, 0], shift: [0.2, 0.02], follow: 1, explode: 0 },
     capabilities: { yaw: 0.85, pitch: 0.12, dist: 0.50, target: [0, -0.005, 0], shift: [0.2, 0.02], follow: 0.7, explode: 0 },
-    specs: { yaw: -0.55, pitch: 0.28, dist: 0.82, target: [0, -0.012, 0], shift: [0.02, -0.27], follow: 0.6, explode: 1 },
+    power: { yaw: -0.5, pitch: 0.42, dist: 0.4, target: [0, 0, 0], shift: [0.2, 0.0], follow: 0.6, explode: 0, bat: 1, spin: 0.25, yawFollow: 0 },
+    specs: { yaw: -0.55, pitch: 0.28, dist: 0.82, target: [0, -0.012, 0], shift: [0.02, -0.19], follow: 0.6, explode: 1 },
     cameras: { yaw: -0.14, pitch: -0.06, dist: 0.36, target: [0, -0.026, -0.05], shift: [0.22, 0.04], follow: 0.35, explode: 0 },
+    uses: { yaw: 0.55, pitch: 0.12, dist: 0.72, target: [0, 0, 0], shift: [0.22, 0.02], follow: 0.8, explode: 0 },
     // у кінці окуляри крутяться самі (≈ оберт за 13 с); мишка/палець лише нахиляє їх вгору-вниз
-    contacts: { yaw: -1.9, pitch: 0.1, dist: 0.62, target: [0, 0, 0], shift: [-0.22, 0.02], follow: 1, yawFollow: 0, explode: 0, spin: 0.48 },
+    contacts: { yaw: -1.9, pitch: 0.1, dist: 0.9, target: [0, 0, 0], shift: [0, -0.24], follow: 1, yawFollow: 0, explode: 0, spin: 0.48 },
   };
   const narrow = () => window.innerWidth < 820;
-  const cam = { yaw: -0.72, pitch: -0.14, dist: 0.9, tx: 0, ty: 0, tz: 0, sx: 0.17, sy: 0, follow: 1, yawFollow: 1, explode: 0, spin: 0 };
+  const cam = { yaw: -0.72, pitch: -0.14, dist: 0.9, tx: 0, ty: 0, tz: 0, sx: 0.17, sy: 0, follow: 1, yawFollow: 1, explode: 0, spin: 0, bat: 0 };
   let tween = null;
   let section = 'overview';
   let dragYaw = 0, dragVel = 0;
@@ -938,13 +1149,18 @@ body.page-leave::after { opacity: 1; }
     const aspect = window.innerWidth / window.innerHeight;
     if (narrow()) {
       // модель — у верхніх ~40% екрана; відстань — щоб влазила по ширині вузького кадру
-      const M = { overview: [1.55, -0.27], capabilities: [1.6, -0.29], specs: [1.5, -0.31], cameras: [1.75, -0.31], contacts: [1.7, -0.29] }[id] || [1.6, -0.28];
+      const M = { overview: [1.55, -0.27], capabilities: [1.6, -0.29], power: [1.8, -0.3], specs: [1.5, -0.26], cameras: [1.75, -0.31], uses: [1.6, -0.29], contacts: [1.7, -0.29] }[id] || [1.6, -0.28];
       p.dist *= M[0] * Math.max(1, 0.5 / aspect);
       p.shift = [0, M[1]];
     }
     else if (aspect < 1.6 && Math.abs(p.shift[0]) > 0.05) {   // неширокий екран: модель менша й далі від тексту
       p.dist *= 1.6 / aspect;
       p.shift = [p.shift[0] * 1.3, p.shift[1]];
+      if (id === 'power') { p.dist *= 1.15; p.shift = [0.25, -0.2]; }   // блок живлення праворуч угорі, над вільним місцем
+    }
+    else if (aspect < 1.2 && id === 'specs') {   // ТТХ у дві колонки: таблиці вищі — модель менша, між шапкою й таблицями
+      p.dist *= 1.3;
+      p.shift = [p.shift[0], -0.22];
     }
     return p;
   }
@@ -952,7 +1168,7 @@ body.page-leave::after { opacity: 1; }
     const p = poseFor(id);
     const from = Object.assign({}, cam);
     const to = { yaw: p.yaw, pitch: p.pitch, dist: p.dist, tx: p.target[0], ty: p.target[1], tz: p.target[2],
-                 sx: p.shift[0], sy: p.shift[1], follow: p.follow, yawFollow: p.yawFollow == null ? 1 : p.yawFollow, explode: p.explode, spin: p.spin || 0 };
+                 sx: p.shift[0], sy: p.shift[1], follow: p.follow, yawFollow: p.yawFollow == null ? 1 : p.yawFollow, explode: p.explode, spin: p.spin || 0, bat: p.bat || 0 };
     // найкоротший шлях по yaw з урахуванням накопиченого обертання мишкою
     dragYaw = ((dragYaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
     tween = { from, to, t0: performance.now(), ms: reduce ? 1 : ms, dragFrom: dragYaw };
@@ -960,6 +1176,7 @@ body.page-leave::after { opacity: 1; }
 
   // стикування модуля з окулярами (розділ «Можливості»)
   let dock = { t0: -1, ms: 1500 };
+  let batOpenT0 = -1;          // блок живлення: кришка підіймається, показуючи швидкознімні банки
   function onSection(id, prev) {
     section = id;
     tweenTo(id, prev ? 900 : 1);
@@ -967,7 +1184,8 @@ body.page-leave::after { opacity: 1; }
     const showHs = id === 'cameras';
     document.querySelectorAll('.hotspot').forEach((h) => h.classList.toggle('show', showHs));
     if (showHs) setTimeout(() => selectCam(activeCam, true), 550); else $('#leader-path').setAttribute('d', '');
-    $('#stage').style.setProperty('--gx', id === 'contacts' ? '30%' : id === 'specs' ? '50%' : '64%');
+    $('#stage').style.setProperty('--gx', id === 'contacts' ? '50%' : id === 'specs' ? '50%' : '64%');
+    if (id === 'power') batOpenT0 = performance.now() + (reduce ? 0 : 900);
     $('#stage').style.setProperty('--gy', id === 'specs' ? '32%' : '50%');
   }
 
@@ -1004,6 +1222,27 @@ body.page-leave::after { opacity: 1; }
   }
   loadModel((gltf) => {
     model = gltf.scene;
+    // блок живлення — окрема група зі своїм центром (не впливає на центр окулярів із модулем)
+    const batNodes = ['battery_box', 'battery_lid', 'battery_cells'].map((n) => model.getObjectByName(n)).filter(Boolean);
+    if (batNodes.length) {
+      batteryInner = new THREE.Group();
+      batNodes.forEach((n) => batteryInner.add(n));
+      batLid = batteryInner.getObjectByName('battery_lid');
+      const bc = new THREE.Box3().setFromObject(batteryInner).getCenter(new THREE.Vector3());
+      batteryInner.position.sub(bc);
+      batteryGroup = new THREE.Group();
+      batteryGroup.add(batteryInner);
+      batteryGroup.rotation.y = Math.PI;          // кришкою до глядача
+      batteryGroup.visible = false;
+      world.add(batteryGroup);
+      const bseen = new Set();
+      batteryInner.traverse((o) => {
+        if (!o.isMesh || bseen.has(o.material)) return;
+        bseen.add(o.material);
+        o.material.envMapIntensity = 0.38;
+        if (/matte/i.test(o.material.name || '')) { o.material.roughness = 0.7; grunge(o.material, 0.7); }
+      });
+    }
     const box = new THREE.Box3().setFromObject(model);
     box.getCenter(center);
     model.position.sub(center);                   // центр складання в початку координат
@@ -1033,16 +1272,6 @@ body.page-leave::after { opacity: 1; }
     });
     const dcdc = model.getObjectByName('dcdc');
     if (dcdc) dcdc.visible = false;                                 // внутрішню конструкцію не показуємо
-    // копії камер для ТТХ: модуль лишається закритим, камери показуються поруч
-    ['cam_thermal', 'cam_day'].forEach((n) => {
-      const src = model.getObjectByName(n);
-      if (!src) return;
-      const c = src.clone();
-      c.name = n + '_show';
-      c.visible = false;
-      model.add(c);
-      showCams[n] = c;
-    });
     // об'єктиви (мм у системі окулярів -> метри, з урахуванням зсуву центру)
     const lens = { thermal: [10.65, -44.8, -5.0], day: [-11.85, -43.7, -5.0] };
     Object.entries(lens).forEach(([k, p]) => {
@@ -1065,10 +1294,9 @@ body.page-leave::after { opacity: 1; }
     go(0, true);
   });
 
-  // ТТХ: окуляри вгору, закритий модуль униз, копії камер виїжджають по боках (метри)
+  // ТТХ: окуляри вгору, закритий модуль униз (камери окремо не показуємо)
   let explodeBase = {};
-  const showCams = {};
-  const SHOW_OFF = { cam_thermal: [0.088, -0.018, -0.03], cam_day: [-0.088, -0.018, -0.03] };
+  let batteryGroup = null, batteryInner = null, batLid = null;
 
   // потертості, пил і подряпини процедурно (у GLB немає UV): шум від координат вершин
   const GRUNGE_GLSL = `
@@ -1105,23 +1333,22 @@ body.page-leave::after { opacity: 1; }
 
   /* ---------- камери: вибір, виноска, кадр ---------- */
   const CAMS = {
-    thermal: { title: 'Тепловізор 640', text: 'Бачить тепло, а не світло: людей, техніку й двигуни видно в повній темряві, у диму та крізь легкий туман. 640×512, об\'єктив F1.0 / 9,1 мм, поле зору 48,3° × 38,6°.',
+    thermal: { title: 'Тепловізор', text: 'Бачить тепло, а не світло: людей, техніку й нагріті об\'єкти видно на відстані до 400–500 м — у повній темряві, у диму та крізь легкий туман. 640×512, 8–14 мкм, поле зору 48,3° × 38,6°.',
                osd: 'REC · CAM_02', modes: [['WHITE HOT', 'wh'], ['BLACK HOT', 'bh'], ['IRONBOW', 'iron']], img: 'assets/feeds/park_thermal.jpg',
+               note: 'Запис DVR окулярів на microSD у режимі WHITE HOT. BLACK HOT та IRONBOW тут — програмна генерація з того самого кадру.',
                alt: 'Кадр з тепловізора: нічна алея в парку, стовбури дерев світяться білим' },
-    day: { title: 'Caddx Ratel Pro', text: 'Денна камера з матрицею 1/1.8″ і 1500 TVL. Вдень і в сутінках дає кольорову картинку, у темряві автоматично переходить у чорно-білий нічний режим. Поле зору 80°.',
-           osd: 'REC · CAM_01', modes: [['ДЕНЬ / СУТІНКИ', 'day'], ['НІЧ', 'night']], img: 'assets/feeds/park_day.jpg',
-           alt: 'Кадр денної камери: засніжена алея в парку під ліхтарем' },
+    day: { title: 'Нічна й денна камера', text: 'Надчутлива матриця 1/1.8″, 1500 TVL, поле зору 80°. Коли темніє, камера сама переходить у чорно-білий нічний режим і бачить при світлі місяця, зірок чи далекої засвітки — без ІЧ-підсвітки. Вдень і в сутінках дає кольорову картинку.',
+           osd: 'REC · CAM_01', modes: [['НІЧ', 'night'], ['ДЕНЬ / СУТІНКИ', 'day']], img: 'assets/feeds/park_night.jpg',
+           note: 'Запис DVR окулярів на microSD. У повній темряві без жодного світла — перемикайтесь на тепловізор.',
+           alt: 'Кадр нічної камери: засніжена алея в парку вночі' },
   };
   let activeCam = 'thermal';
   let leaderT0 = 0;
   const feedImg = $('#feed-img');
-  const feedCanvas = $('#feed-canvas');
   function setMode(cam, mode) {
     document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('on', b.dataset.mode === mode));
     $('#osd-r').textContent = CAMS[cam].modes.find((m) => m[1] === mode)[0];
     feedImg.style.filter = '';
-    feedCanvas.hidden = true;
-    feedImg.hidden = false;
     if (cam === 'day') feedImg.src = mode === 'night' ? 'assets/feeds/park_night.jpg' : 'assets/feeds/park_day.jpg';
     if (cam === 'thermal') {
       feedImg.src = CAMS.thermal.img;
@@ -1161,6 +1388,7 @@ body.page-leave::after { opacity: 1; }
     const fill = () => {
       $('#cam-title').textContent = c.title;
       $('#cam-text').textContent = c.text;
+      $('#cam-note').textContent = c.note;
       $('#osd-l').innerHTML = '<b>●</b> ' + c.osd;
       feedImg.alt = c.alt;
       const modes = $('#modes');
@@ -1168,7 +1396,7 @@ body.page-leave::after { opacity: 1; }
       c.modes.forEach(([label, m]) => {
         const b = document.createElement('button');
         b.type = 'button'; b.textContent = label; b.dataset.mode = m;
-        b.addEventListener('click', () => { setMode(id, m); sfx('tick'); sfx('static'); staticFx($('.feed')); });
+        b.addEventListener('click', () => { setMode(id, m); sfx('tick'); });
         modes.appendChild(b);
       });
       setMode(id, c.modes[0][1]);
@@ -1180,9 +1408,11 @@ body.page-leave::after { opacity: 1; }
       setTimeout(() => { fill(); panel.classList.remove('swap'); }, 220);
     } else fill();
     leaderT0 = performance.now();
-    if (!quiet) { sfx('select'); sfx('static'); staticFx($('.feed')); }
+    if (!quiet) sfx('select');
   }
   document.querySelectorAll('[data-cam]').forEach((el) => el.addEventListener('click', () => selectCam(el.dataset.cam)));
+  // відкрити галерею одразу за адресою …#gallery
+  if (location.hash === '#gallery') setTimeout(() => openDemo(false), 600);
   selectCam('thermal', true);
 
   /* ---------- меню (телефон) ---------- */
@@ -1218,7 +1448,7 @@ body.page-leave::after { opacity: 1; }
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (document.hidden) return;
+    if (document.hidden || demoCovered) return;
 
     if (tween) {
       const k = Math.min(1, (now - tween.t0) / tween.ms);
@@ -1259,13 +1489,18 @@ body.page-leave::after { opacity: 1; }
       moduleGroup.position.z = (1 - dk) * -0.02;
       moduleGroup.rotation.x = (1 - dk) * 0.35;
       goggles.position.y = cam.explode * 0.022;
-      // ТТХ: копії камер виїжджають і повертаються з боків модуля
-      Object.entries(showCams).forEach(([n, c]) => {
-        const e = cam.explode;
-        c.visible = e > 0.02;
-        const o = SHOW_OFF[n];
-        c.position.set(o[0] * e, o[1] * e, o[2] * e);
-      });
+      // перехід «окуляри з модулем» ↔ «блок живлення»: одне зменшується, інше з'являється
+      if (batteryGroup) {
+        const b = easeInOut(Math.min(1, Math.max(0, cam.bat)));
+        model.visible = b < 0.98;
+        model.scale.setScalar(Math.max(0.001, 1 - b));
+        batteryGroup.visible = b > 0.02;
+        batteryGroup.scale.setScalar(Math.max(0.001, b));
+        if (batLid) {
+          const k = section === 'power' && batOpenT0 > 0 ? ease(Math.min(1, Math.max(0, (now - batOpenT0) / 900))) : 0;
+          batLid.position.z = k * 0.016;           // кришка підіймається над банками
+        }
+      }
       amber.position.set(0, -0.03, -0.06).applyMatrix4(world.matrixWorld);
 
       // точки камер
